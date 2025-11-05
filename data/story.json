@@ -1,17 +1,17 @@
 {
   "start": {
-    "text": "You wake up in a dark forest. A path leads north and another leads east.",
+    "text": "You wake up to the sound of waves crashing on Whale Island. The morning breeze carries the scent of salt and adventure. You can head toward the forest path or walk to the dock.",
     "choices": {
-      "north": "clearing",
-      "east": "cave"
+      "forest": "forest_path",
+      "dock": "dock"
     }
   },
-  "clearing": {
-    "text": "You arrive at a sunlit clearing with flowers.",
+  "forest_path": {
+    "text": "You follow a narrow trail into the woods. Birds scatter as you spot a fishing rod stuck in a tree - just like the one aunt Mito gave you. You feel a spark of nostalgia.",
     "choices": {}
   },
-  "cave": {
-    "text": "You enter a cave and see glittering treasure.",
+  "dock": {
+    "text": "You arrive at the dock where a ship is preparing to leave for the mainland. The captain looks at you and says, 'Heading to take the Hunter Exam, kid?'",
     "choices": {}
   }
 }

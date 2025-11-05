@@ -1,48 +1,52 @@
-"""Choose‑Your‑Own‑Adventure game engine (stub).
+"""Choose-Your-Own-Adventure game engine (stub).
 
-This module provides placeholder functions for a text‑based adventure game.
-In Ship 3 you will implement the `load_story` and `start_game` functions so
+This module provides placeholder functions for a text-based adventure game.
+In Ship 3 you will implement the `load_story` and `start_game` functions so
 the game can load a small story file and present the first scene.  Additional
 features such as menus, replay loops and advanced state management come in
 later ships.
 """
 
+import json
+
+
 def load_story(file_path: str) -> dict:
-    """Load a story definition from a file and return it as a data structure.
-
-    The story file might be JSON, YAML or a custom format.  In Ship 3 you
-    will parse the file and return a dictionary or another structure
-    representing the narrative so you can display the opening scene.
-
-    Args:
-        file_path: Path to the story file.
-
-    Returns:
-        A dictionary describing the story and its choices.
-    """
-    raise NotImplementedError("load_story is not yet implemented")
+    """Load a story definition from a JSON file and return it."""
+    with open(file_path, "r") as file:
+        story = json.load(file)
+    return story
 
 
 def start_game(story: dict) -> None:
-    """Begin the adventure using the provided story data.
+    """Print the first scene and ask the player for a single choice."""
+    current_scene = "start"
+    scene = story[current_scene]
 
-    This function will handle user input, present choices and traverse
-    the story graph.  In Ship 3 you will get it to print the first scene
-    and prompt for a choice; later ships expand it with loops and state.
+    # Display opening scene
+    print(scene["text"])
+    print("\nChoices:")
+    for choice in scene["choices"]:
+        print(f"- {choice}")
 
-    Args:
-        story: The story data structure returned by `load_story`.
-    """
-    raise NotImplementedError("start_game is not yet implemented")
+    # Ask for one choice
+    user_choice = input("\nWhat will you do? ").lower()
+
+    # Handle a single valid or invalid choice
+    if user_choice in scene["choices"]:
+        next_scene = scene["choices"][user_choice]
+        print("\n" + story[next_scene]["text"])
+    else:
+        print("\nInvalid choice — your journey ends here.")
+
+    # Future features (menus, replay, state) not implemented yet
+    raise NotImplementedError("Further gameplay features coming in later ships.")
 
 
 def main() -> None:
-    """Entry point for the adventure game.
-
-    When run directly, this prints a greeting.  You will replace this
-    with calls to `load_story` and `start_game` after implementing them.
-    """
-    print("Welcome to the Choose‑Your‑Own‑Adventure game!")
+    """Entry point for the adventure game."""
+    print("Welcome to the Hunter x Hunter: Whale Island Adventure!")
+    story = load_story("data/story.json")
+    start_game(story)
 
 
 if __name__ == "__main__":
