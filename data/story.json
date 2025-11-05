@@ -1,17 +1,58 @@
 {
   "start": {
-    "text": "You wake up to the sound of waves crashing on Whale Island. The morning breeze carries the scent of salt and adventure. You can head toward the forest path or walk to the dock.",
+    "text": "You wake up early on Whale Island. The ocean breeze fills the air as you look toward the docks — today might be the day you finally leave to become a Hunter.",
     "choices": {
-      "forest": "forest_path",
-      "dock": "dock"
+      "go to the docks": "docks",
+      "explore the forest": "forest"
     }
   },
-  "forest_path": {
-    "text": "You follow a narrow trail into the woods. Birds scatter as you spot a fishing rod stuck in a tree - just like the one aunt Mito gave you. You feel a spark of nostalgia.",
+
+  "docks": {
+    "text": "You arrive at the docks and see your aunt Mito repairing a fishing net. A ship is about to depart for the mainland.",
+    "choices": {
+      "talk to Mito": "mito",
+      "board the ship": "ship"
+    }
+  },
+
+  "forest": {
+    "text": "You head into the forest. The morning mist is still thick, and you hear faint rustling in the bushes. Something — or someone — is watching you.",
+    "choices": {
+      "investigate the noise": "creature",
+      "return to the docks": "docks"
+    }
+  },
+
+  "creature": {
+    "text": "You part the bushes and discover a foxbear cub trapped in vines. It growls softly, scared but not aggressive.",
+    "choices": {
+      "help the cub": "helped",
+      "run back to the docks": "docks"
+    }
+  },
+
+  "helped": {
+    "text": "You gently free the foxbear cub. It looks at you with bright eyes, then disappears into the trees. You feel strangely proud — maybe you’re ready for the Hunter’s path after all.",
+    "choices": {
+      "head to the docks": "docks"
+    }
+  },
+
+  "mito": {
+    "text": "\"Gon, you’re just like your father...\" she says with a sigh. She hands you a small fishing rod. 'You’ll need this on your journey.'",
+    "choices": {
+      "thank her and board the ship": "ship",
+      "decide to stay behind": "stay"
+    }
+  },
+
+  "ship": {
+    "text": "You board the ship bound for the mainland. The wind howls and the sea roars — your Hunter adventure has officially begun!",
     "choices": {}
   },
-  "dock": {
-    "text": "You arrive at the dock where a ship is preparing to leave for the mainland. The captain looks at you and says, 'Heading to take the Hunter Exam, kid?'",
+
+  "stay": {
+    "text": "You decide to stay on Whale Island for now. Maybe adventure can wait another day.",
     "choices": {}
   }
 }
