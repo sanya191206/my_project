@@ -1,17 +1,161 @@
 {
-  "start": {
-    "text": "You wake up in a dark forest. A path leads north and another leads east.",
-    "choices": {
-      "north": "clearing",
-      "east": "cave"
+  "version": 1,
+  "start": "arrival",
+  "scenes": {
+    "arrival": {
+      "text": "You arrive in Yorknew City on the night of the Underground Auction. The streets are crowded and tense. Rumors whisper of the Phantom Troupe. You notice three paths: Kurapika heading toward a Nostrade meeting, Gon & Killua plotting something, and a Mafia guard recruiting help.",
+      "choices": {
+        "follow kurapika": "kurapika_meeting",
+        "join gon and killua": "gon_killua_plan",
+        "approach the mafia guard": "mafia_offer"
+      }
+    },
+
+    "kurapika_meeting": {
+      "text": "You join Kurapika as he prepares to negotiate with the Nostrade Family. He warns: 'If you help me, we face the Troupe directly.'",
+      "choices": {
+        "yes join kurapika": "chain_training",
+        "no too dangerous": "explore_city"
+      }
+    },
+
+    "gon_killua_plan": {
+      "text": "Gon and Killua are planning a stealth move against a Troupe scout. They ask if you'll assist in a risky infiltration.",
+      "choices": {
+        "join infiltration": "infiltration",
+        "convince them to avoid danger": "avoid_danger"
+      }
+    },
+
+    "mafia_offer": {
+      "text": "A Mafia guard offers quick pay to protect an auction shipment. He doesn't mention safety. The atmosphere feels wrong.",
+      "choices": {
+        "accept the offer": "mafia_battle",
+        "decline and walk away": "explore_city"
+      }
+    },
+
+    "chain_training": {
+      "text": "Kurapika trains you on basic Nen use and Troupe patterns. He receives word Uvogin is nearby.",
+      "choices": {
+        "assist kurapika": "uvogin_fight",
+        "gather intel first": "intel_search"
+      }
+    },
+
+    "infiltration": {
+      "text": "You sneak through a dim warehouse with Gon and Killua. Suddenly, a man appears — Shalnark, smiling with a cold stare.",
+      "choices": {
+        "hide and stay silent": "shalnark_passes",
+        "attack first": "attack_shalnark"
+      }
+    },
+
+    "avoid_danger": {
+      "text": "You urge caution. Gon looks disappointed but not angry. Later, the Auction is attacked and chaos erupts.",
+      "choices": {
+        "run toward the explosion": "auction_ruins",
+        "escape the area": "coward_end"
+      }
+    },
+
+    "mafia_battle": {
+      "text": "During the attack, the Troupe strikes the shipment. You clash with members until a masked figure — Feitan — steps forward.",
+      "choices": {
+        "fight feitan": "feitan_death",
+        "retreat with survivors": "survive_mafia"
+      }
+    },
+
+    "explore_city": {
+      "text": "You wander the market. A shady broker offers Troupe intel for a price.",
+      "choices": {
+        "buy intel": "intel_search",
+        "ignore and leave": "auction_ruins"
+      }
+    },
+
+    "uvogin_fight": {
+      "text": "You and Kurapika confront Uvogin. The fight is brutal. Uvogin charges.",
+      "choices": {
+        "dodge": "uvogin_defeated",
+        "try to block": "death_end"
+      }
+    },
+
+    "shalnark_passes": {
+      "text": "Shalnark walks right by, unaware. You regroup with Gon and Killua quietly.",
+      "choices": {
+        "continue mission": "auction_ruins",
+        "retreat": "survive_infiltration"
+      }
+    },
+
+    "attack_shalnark": {
+      "text": "You attack. Shalnark uses his antenna — you lose control of your body.",
+      "choices": {
+        "try to break free": "puppet_end",
+        "accept defeat": "death_end"
+      }
+    },
+
+    "auction_ruins": {
+      "text": "The auction site is destroyed. Smoke and screams fill the air. The Troupe has fled. Everyone scrambles to respond.",
+      "choices": {
+        "help kurapika": "chain_training",
+        "follow gon and killua": "infiltration",
+        "track the mafia": "mafia_battle"
+      }
+    },
+
+    "intel_search": {
+      "text": "You acquire intel pointing to a hideout. Acting on it could give you an advantage or land you in danger.",
+      "choices": {
+        "go alone": "torture_capture",
+        "share with kurapika": "uvogin_fight"
+      }
+    },
+
+    "torture_capture": {
+      "text": "You infiltrate the hideout alone. Feitan catches you — the end is swift.",
+      "choices": {
+        "accept fate": "death_end"
+      }
+    },
+
+    "feitan_death": {
+      "text": "Feitan is fearsome. You try to stand but are overwhelmed. Yorknew becomes a darker place for you.",
+      "choices": {}
+    },
+
+    "survive_mafia": {
+      "text": "You retreat with Mafia survivors and earn payment. You live to see another day.",
+      "choices": {}
+    },
+
+    "survive_infiltration": {
+      "text": "You retreat early with Gon and Killua, alive and wiser. The night ends unresolved.",
+      "choices": {}
+    },
+
+    "coward_end": {
+      "text": "You escape Yorknew and tell yourself it was the right call. You live, but your conscience aches.",
+      "choices": {}
+    },
+
+    "uvogin_defeated": {
+      "text": "Kurapika deals a decisive blow. Uvogin is down. Kurapika thanks you in a quiet voice.",
+      "choices": {}
+    },
+
+    "puppet_end": {
+      "text": "Shalnark's control consumes you — you become a puppet and the world fades.",
+      "choices": {}
+    },
+
+    "death_end": {
+      "text": "You fall in Yorknew. The city moves on.",
+      "choices": {}
     }
-  },
-  "clearing": {
-    "text": "You arrive at a sunlit clearing with flowers.",
-    "choices": {}
-  },
-  "cave": {
-    "text": "You enter a cave and see glittering treasure.",
-    "choices": {}
   }
 }
